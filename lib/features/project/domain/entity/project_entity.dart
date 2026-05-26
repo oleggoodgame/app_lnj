@@ -1,6 +1,7 @@
 
 
 class ProjectEntity {
+  final String id;
   final String title;
   final String graduation;
   final String time;
@@ -8,6 +9,7 @@ class ProjectEntity {
   final String photoUrl;
   final String url;
   ProjectEntity({
+    required this.id,
     required this.title,
     required this.graduation,
     required this.time,

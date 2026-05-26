@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:app_lnj/features/concert/domain/domain_repository_concert.dart';
@@ -14,6 +15,8 @@ class ConcertBloc extends Bloc<ConcertEvent, ConcertState> {
     print("BLOC WORK");
     on<ConcertLoad>(_onLoadConcerts);
     on<ConcertAdd>(_onAddConcert);
+    on<ConcertDelete>(_onDeleteConcert);
+    on<ConcertEdit>(_onEditConcert);
   }
 
   Future<void> _onLoadConcerts(
@@ -47,7 +50,6 @@ class ConcertBloc extends Bloc<ConcertEvent, ConcertState> {
       print("Додаємо концерт");
       emit(ConcertLoaded(concerts: concerts));
       print("Ну я викликався ConcertLoaded");
-      
     } catch (e) {
       emit(ConcertError(e.toString()));
     }
@@ -72,4 +74,44 @@ class ConcertBloc extends Bloc<ConcertEvent, ConcertState> {
   //     emit(ConcertError(e.toString()));
   //   }
   // }
+
+  Future<void> _onDeleteConcert(
+    ConcertDelete event,
+    Emitter<ConcertState> emit,
+  ) async {
+    emit(ConcertLoading());
+
+    try {
+      await repository.deleteConcert(event.concertEntity);
+      final concerts = await repository.getConcerts();
+      emit(ConcertLoaded(concerts: concerts));
+      print("Ну я викликався ConcertLoaded");
+    } catch (e) {
+      emit(ConcertError(e.toString()));
+    }
+    print("Після цього вже нічо нема");
+  }
+
+  Future<void> _onEditConcert(
+    ConcertEdit event,
+    Emitter<ConcertState> emit,
+  ) async {
+    emit(ConcertLoading());
+
+    try {
+      await repository.editConcert(
+        event.id,
+        event.title,
+        event.url,
+        event.data,
+      );
+      final concerts = await repository.getConcerts();
+      print("Додаємо концерт");
+      emit(ConcertLoaded(concerts: concerts));
+      print("Ну я викликався ConcertLoaded");
+    } catch (e) {
+      emit(ConcertError(e.toString()));
+    }
+    print("Після цього вже нічо нема");
+  }
 }

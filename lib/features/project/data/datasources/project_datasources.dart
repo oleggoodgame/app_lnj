@@ -35,4 +35,13 @@ class ProjectDatasources {
     final url = ref.getDownloadURL();
     return url;
   }
+
+  Future<ProjectEntity> findConcert(String id) async {
+    final doc = await FirebaseFirestore.instance
+        .collection('projects')
+        .doc(id)
+        .get();
+    final map = doc.data()!;
+    return ProjectModel.fromMap(map, id);
+  }
 }

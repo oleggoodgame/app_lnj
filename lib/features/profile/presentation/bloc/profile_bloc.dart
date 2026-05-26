@@ -21,7 +21,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     emit(ProfileLoading());
 
     try {
-      final account = await repository.getCurrentProfile(event.user);
+      final account = await repository.getCurrentProfile();
 
       if (account != null) {
         emit(ProfileLoaded(account));

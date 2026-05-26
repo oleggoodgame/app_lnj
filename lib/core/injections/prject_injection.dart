@@ -1,10 +1,15 @@
 import 'package:app_lnj/features/auth/domain/usecases/delete_user_case.dart';
+import 'package:app_lnj/features/concert/domain/usecase/findConcert_usecase.dart';
+import 'package:app_lnj/features/favorite/data/datasource/firebase_dataSource.dart';
+import 'package:app_lnj/features/favorite/data/repository/I_favorite_repository.dart';
+import 'package:app_lnj/features/favorite/domain/repository/favorite_repository.dart';
 import 'package:app_lnj/features/profile/data/datasources/profile_datasources.dart';
 import 'package:app_lnj/features/profile/data/repository/profile_repository.dart';
 import 'package:app_lnj/features/profile/domain/domain_repository_profile.dart';
 import 'package:app_lnj/features/project/data/datasources/project_datasources.dart';
 import 'package:app_lnj/features/project/data/repository/project_repository.dart';
 import 'package:app_lnj/features/project/domain/project_domain_repository.dart';
+import 'package:app_lnj/features/project/domain/usecase/findProject_usecase.dart';
 import 'package:app_lnj/features/project/presentation/bloc/project_bloc.dart';
 import 'package:app_lnj/features/settings/data/datasource/link_datasource.dart';
 import 'package:app_lnj/features/settings/data/repository/settings_repository.dart';
@@ -21,6 +26,7 @@ import 'package:app_lnj/features/shoho/presentation/bloc/shosho_bloc.dart';
 import 'package:app_lnj/features/store/data/datasources/firebase_datasorce.dart';
 import 'package:app_lnj/features/store/data/repository/store_repository.dart';
 import 'package:app_lnj/features/store/domain/store_domain_repository.dart';
+import 'package:app_lnj/features/store/domain/usecase/findPromo_usecase.dart';
 import 'package:app_lnj/features/store/domain/usecase/usepromo_usecase.dart';
 import 'package:app_lnj/features/store/presentation/bloc/store_bloc.dart';
 import 'package:get_it/get_it.dart';
@@ -28,6 +34,24 @@ import 'package:get_it/get_it.dart';
 final getIt = GetIt.instance;
 
 Future<void> projectsSetUp() async {
+  getIt.registerFactory<FindconcertUsecase>(
+    () => FindconcertUsecase(getIt()),
+  );
+  getIt.registerFactory<FindprojectUsecase>(
+    () => FindprojectUsecase(getIt()),
+  );
+  getIt.registerFactory<FindStoreUsecase>(
+    () => FindStoreUsecase(getIt()),
+  );
+  getIt.registerFactory<IFavoriteRepository>(
+    () => FavoriteRepository(datasource: getIt()),
+  ); // чи це добре реалізовано?
+  getIt.registerFactory<FavoriteRepository>(
+    () => FavoriteRepository(datasource: getIt()),
+  );
+  getIt.registerFactory<FirebaseDatasource>(
+    () => FirebaseDatasourceImplements(),
+  ); // чи це добре реалізовано?
   // getIt.registerSingleton(ShoshoFirebaseDatasource());
   getIt.registerFactory<ShoshoFirebaseDatasource>(
     () => ShoshoFirebaseDatasource(),
@@ -87,11 +111,11 @@ Future<void> projectsSetUp() async {
     ),
   );
   // getIt.registerSingleton(ProjectBloc);
-  getIt.registerLazySingleton(() => FirebaseDatasorce());
-  getIt.registerSingleton(() => StoreBloc(getIt()));
+  getIt.registerFactory(() => FirebaseDatasorce());
+  getIt.registerFactory(() => StoreBloc(getIt()));
 
-  getIt.registerLazySingleton<StoreBloc>(() => StoreBloc(getIt()));
-  getIt.registerLazySingleton<StoreDomainRepository>(
+  getIt.registerFactory<StoreBloc>(() => StoreBloc(getIt()));
+  getIt.registerFactory<StoreDomainRepository>(
     () => StoreRepository(datasorce: getIt()),
   );
 }

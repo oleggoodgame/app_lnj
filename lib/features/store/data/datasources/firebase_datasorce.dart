@@ -1,26 +1,32 @@
-// class StoreEntity {
-//   final String name;
-//   final int price;
-//   final bool available;
-//   final int? discount;
-//   final String description;
-//   StoreEntity({
-//     required this.name,
-//     required this.price,
-//     required this.available,
-//     this.discount,
-//     required this.description,
-//   });
-//   // в майбутньому побавитись з артикулом, категоріями, тегом
-// }
-
 import 'dart:io';
 
 import 'package:app_lnj/features/store/data/model/store_model.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 
-class FirebaseDatasorce {
+abstract class IFirebaseDatasource {
+  Future<void> addStore({
+    required String name,
+    required int price,
+    required bool availabe,
+    int? discount,
+    required String description,
+    required String photoUrl,
+  });
+
+  Future<List<StoreModel>> loadStore();
+
+  Future<String> getUrlImage(File file);
+
+  Future<void> usePromocod(String promo, String id);
+
+  Future<StoreModel> findStore(String id);
+
+  Future<void> removeStore(StoreModel store);
+}
+
+class FirebaseDatasorce implements IFirebaseDatasource {
+  @override
   Future<void> addStore({
     required String name,
     required int price,
@@ -30,57 +36,90 @@ class FirebaseDatasorce {
     required String photoUrl,
   }) async {
     final ref = FirebaseFirestore.instance.collection('store').doc();
+
     final storeModel = StoreModel(
       id: ref.id,
       name: name,
       price: price,
       available: availabe,
+      discount: discount,
       description: description,
       photoUrl: photoUrl,
     );
-    ref.set(storeModel.toMap());
+
+    await ref.set(storeModel.toMap());
   }
 
+  @override
   Future<List<StoreModel>> loadStore() async {
     final collection = FirebaseFirestore.instance.collection('store');
+
     final data = await collection.get();
-    final List<StoreModel> nodels = data.docs.map((da) {
-      final mapa = da.data();
-      print(mapa);
-      return StoreModel.fromMap(mapa);
+
+    final List<StoreModel> models = data.docs.map((da) {
+      final map = da.data();
+
+      return StoreModel.fromMap(map);
     }).toList();
-    print("DATASOURCE");
-    print(nodels.toList());
-    print(nodels.length);
-    return nodels;
+
+    return models;
   }
 
+  @override
   Future<String> getUrlImage(File file) async {
     final ref = FirebaseStorage.instance
         .ref()
         .child('store')
         .child('${file.hashCode}.jpg');
+
     await ref.putFile(file);
-    final url = ref.getDownloadURL();
+
+    final url = await ref.getDownloadURL();
+
     return url;
   }
 
+  @override
   Future<void> usePromocod(String promo, String id) async {
     final promocod = await FirebaseFirestore.instance
         .collection('promo')
         .doc(promo)
         .get();
-    if (promocod.exists) // тут нема isExisted? Як перевірити
-    {
+
+    if (promocod.exists) {
       final data = promocod.data();
-      if (data!.isNotEmpty) {
+
+      if (data != null) {
         final prom = data['discount'];
-        FirebaseFirestore.instance.collection('users').doc(id).set({
+
+        await FirebaseFirestore.instance.collection('users').doc(id).set({
           "active_promo": prom,
-        });
+        }, SetOptions(merge: true));
       }
-      
-      throw Exception();
-    } else {}
+    } else {
+      throw Exception("Промокод не знайдений");
+    }
+  }
+
+  @override
+  Future<StoreModel> findStore(String id) async {
+    final doc = await FirebaseFirestore.instance
+        .collection('store')
+        .doc(id)
+        .get();
+
+    if (!doc.exists) {
+      throw Exception("Store not found");
+    }
+
+    final map = doc.data()!;
+
+    return StoreModel.fromMap(map);
+  }
+
+  @override
+  Future<void> removeStore(StoreModel store) async {
+    final collection = FirebaseFirestore.instance.collection('store');
+    await collection.doc(store.id).delete();
   }
 }

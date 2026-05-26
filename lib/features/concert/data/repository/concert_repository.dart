@@ -43,4 +43,14 @@ class ConcertRepository implements DomainRepositoryConcert {
     print('Викликаємо репозиторій');
     return await concertDatasources.editConcert(id, title, url, data);
   }
+  
+  @override
+  Future<ConcertEntity> findConcert(String id) async {
+    try {
+      return await concertDatasources.findConcert(id);
+    } catch (e) {
+      print('Викликаємо репозиторій');
+      throw Exception('Нема такого концерту');
+    }
+  }// Треба UseCase до цього
 }

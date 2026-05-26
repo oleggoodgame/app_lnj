@@ -1,0 +1,4 @@
+enum AccountRoleEnum {
+  user,
+  admin
+}

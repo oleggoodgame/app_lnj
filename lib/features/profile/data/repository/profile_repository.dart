@@ -11,9 +11,8 @@ class ProfileRepository implements DomainRepositoryProfile {
   ProfileRepository({required this.remote});
 
   @override
-  Future<AccountModel?> getCurrentProfile(User user) {
-    final currentUser = FirebaseAuth.instance.currentUser;
-    return remote.getCurrentProfile(currentUser!);
+  Future<AccountModel?> getCurrentProfile() {
+    return remote.getCurrentProfile();
   }
 
   @override
@@ -23,6 +22,7 @@ class ProfileRepository implements DomainRepositoryProfile {
     final model = AccountModel(
       id: account.id,
       email: account.email,
+      accountRole: account.accountRole,
       name: account.name,
       surname: account.surname,
       displayedName: account.displayedName,
@@ -30,5 +30,15 @@ class ProfileRepository implements DomainRepositoryProfile {
     );
 
     return remote.updateProfile(currentUser!, model);
+  }
+
+  @override
+  Future<void> setAdmin(String email) async {
+    await remote.setAdmin(email);
+  }
+
+  @override
+  Future<void> setUser(String email) async {
+    await remote.setUser(email);
   }
 }

@@ -1,4 +1,5 @@
 import 'package:app_lnj/shared/entities/account_entities.dart';
+import 'package:app_lnj/shared/entities/account_role_enum.dart';
 import 'package:app_lnj/shared/model/account_model.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -25,8 +26,12 @@ class AuthRemoteDataSource {
     final surname = data["surname"] ?? "";
     final displayedName = data["displayedName"] ?? "";
     final address = data["address"] ?? "";
-
+    final accountRoleString = data["accountRole"] ?? "user";
+    final accountRole = accountRoleString == "user"
+        ? AccountRoleEnum.user
+        : AccountRoleEnum.admin;
     return AccountModel(
+      accountRole: accountRole,
       email: email,
       id: uid,
       name: name,
@@ -60,8 +65,9 @@ class AuthRemoteDataSource {
       "surname": surname,
       "addres": "",
       "displayedName": "",
+      "accountRole": AccountRoleEnum.user.toString(),
     });
-
+    print(AccountRoleEnum.user.toString());
     return AccountModel(
       email: email,
       id: uid,
@@ -69,6 +75,7 @@ class AuthRemoteDataSource {
       surname: surname,
       displayedName: "",
       address: "",
+      accountRole: AccountRoleEnum.user,
     );
   }
 
@@ -83,8 +90,10 @@ class AuthRemoteDataSource {
     final surname = data["surname"] ?? "";
     final displayedName = data["displayedName"] ?? "";
     final address = data["address"] ?? "";
+    final accountRole = data["accountRole"] ?? 'user';
 
     return AccountModel(
+      accountRole: accountRole,
       email: email,
       id: uid,
       name: name,

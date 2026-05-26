@@ -1,8 +1,10 @@
 import 'package:app_lnj/shared/entities/account_entities.dart';
+import 'package:app_lnj/shared/entities/account_role_enum.dart';
 
 
 class AccountModel extends Account {
   AccountModel({
+    required super.accountRole,
     required super.id,
     required super.email,
     required super.name,
@@ -20,6 +22,7 @@ class AccountModel extends Account {
           json['displayed_name']
               as String,
       address: json['address'] as String,
+      accountRole: json['accountRole'] as AccountRoleEnum
     );
   }
   Map<String, dynamic> toJson() {
@@ -30,6 +33,7 @@ class AccountModel extends Account {
       'surname': surname,
       'displayed_name': displayedName,
       'address': address,
+      'accountRole': accountRole,
     };
   }
 }

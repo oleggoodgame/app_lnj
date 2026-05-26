@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:app_lnj/features/store/data/datasources/firebase_datasorce.dart';
+import 'package:app_lnj/features/store/data/model/store_model.dart';
 import 'package:app_lnj/features/store/domain/entity/store_entity.dart';
 import 'package:app_lnj/features/store/domain/store_domain_repository.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -9,15 +10,22 @@ class StoreRepository implements StoreDomainRepository {
   StoreRepository({required this.datasorce});
 
   @override
-  Future<void> addStore(StoreEntity store) async {
+  Future<void> addStore({
+    required String name,
+    required int price,
+    required bool available,
+    int? discount,
+    required String description,
+    required String photoUrl,
+  }) async {
     try {
       await datasorce.addStore(
-        name: store.name,
-        price: store.price,
-        availabe: store.available,
-        description: store.description,
-        discount: store.discount,
-        photoUrl: store.photoUrl,
+        name: name,
+        price: price,
+        availabe: available,
+        description: description,
+        discount: discount,
+        photoUrl: photoUrl,
       );
     } catch (e) {
       print(e);
@@ -53,6 +61,27 @@ class StoreRepository implements StoreDomainRepository {
     } catch (e) {
       print(e);
       throw Exception('Такого промокоду нема');
+    }
+  }
+
+  @override
+  Future<StoreEntity> findStore(String id) async {
+    try {
+      return await datasorce.findStore(id);
+    } catch (e) {
+      print('Викликаємо репозиторій');
+      throw Exception('Нема такого концерту');
+    }
+  }
+
+  @override
+  Future<void> removeStore(StoreEntity store) async {
+    try {
+      final StoreModel storeModel = StoreModel.fromEntity(store);
+      return await datasorce.removeStore(storeModel);
+    } catch (e) {
+      print('Викликаємо репозиторій');
+      throw Exception('Нема такого концерту');
     }
   }
 }

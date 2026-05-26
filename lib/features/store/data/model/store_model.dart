@@ -1,10 +1,8 @@
 import 'package:app_lnj/features/store/domain/entity/store_entity.dart';
 
 class StoreModel extends StoreEntity {
-  final String id;
-
   StoreModel({
-    required this.id,
+    required super.id,
     required super.name,
     required super.price,
     required super.available,
@@ -24,7 +22,16 @@ class StoreModel extends StoreEntity {
       photoUrl: map['photoUrl'],
     );
   }
-
+  factory StoreModel.fromEntity(StoreEntity storeEntity) {
+    return StoreModel(
+      id: storeEntity.name,
+      name: storeEntity.name,
+      price: storeEntity.price,
+      available: storeEntity.available,
+      photoUrl: storeEntity.photoUrl,
+      description: storeEntity.description,
+    );
+  }
   Map<String, dynamic> toMap() {
     return {
       'id': id,

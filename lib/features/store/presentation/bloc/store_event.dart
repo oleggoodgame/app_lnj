@@ -27,3 +27,8 @@ class StoreAdd extends StoreEvent {
     required this.photoUrl,
   });
 }
+
+class StoreDelete extends StoreEvent {
+  final StoreEntity storeEntity;
+  StoreDelete(this.storeEntity);
+}

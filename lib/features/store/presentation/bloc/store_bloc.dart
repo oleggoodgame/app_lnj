@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:app_lnj/features/store/domain/entity/store_entity.dart';
@@ -13,6 +14,7 @@ class StoreBloc extends Bloc<StoreEvent, StoreState> {
   StoreBloc(this.repository) : super(StoreInitial()) {
     on<StoreLoad>(_onLoadStores);
     on<StoreAdd>(_onAddStore);
+    on<StoreDelete>(_onStoreDelete);
   }
   Future<void> _onLoadStores(StoreLoad event, Emitter<StoreState> emit) async {
     emit(StoreLoading());
@@ -36,14 +38,33 @@ class StoreBloc extends Bloc<StoreEvent, StoreState> {
 
     try {
       final urlPhoto = await repository.getUrlImage(event.photoUrl);
-      final StoreEntity store = StoreEntity(
+      await repository.addStore(
         name: event.name,
         price: event.price,
         available: event.available,
         description: event.description,
         photoUrl: urlPhoto,
       );
-      await repository.addStore(store);
+      print("Додаємо концерт");
+
+      // if (s.isEmpty) {
+      //   emit(StoreLoaded(stores: stores));
+      // } else {
+      //   emit(StoreError("Store not found"));
+      // }
+    } catch (e) {
+      emit(StoreError(e.toString()));
+    }
+  }
+
+  Future<void> _onStoreDelete(
+    StoreDelete event,
+    Emitter<StoreState> emit,
+  ) async {
+    emit(StoreLoading());
+
+    try {
+      await repository.removeStore(event.storeEntity);
       print("Додаємо концерт");
 
       // if (s.isEmpty) {

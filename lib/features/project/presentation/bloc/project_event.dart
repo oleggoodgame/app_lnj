@@ -20,3 +20,8 @@ class ProjectAdd extends ProjectEvent {
   final File photoFile;
   ProjectAdd(this.title, this.data, this.graduation, this.time, this.url, this.photoFile);
 }
+
+class ProjectDelete extends ProjectEvent{
+  final ProjectEntity projectEntity;
+  ProjectDelete({required this.projectEntity});
+}

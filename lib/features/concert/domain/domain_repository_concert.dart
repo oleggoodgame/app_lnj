@@ -13,4 +13,5 @@ abstract class DomainRepositoryConcert {
   Future<void> deleteConcert(ConcertEntity concert);
   Future<String> getUrlImage(File file);
   Future<void> editConcert(String id, String? title, String? url, String? data);
+  Future<ConcertEntity> findConcert(String id);
 }

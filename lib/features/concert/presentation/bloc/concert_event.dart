@@ -20,3 +20,17 @@ class ConcertAdd extends ConcertEvent {
   final File photoFile;
   ConcertAdd(this.title, this.data, this.url, this.photoFile);
 }
+
+class ConcertDelete extends ConcertEvent {
+  final ConcertEntity concertEntity;
+  ConcertDelete(this.concertEntity);
+}
+
+class ConcertEdit extends ConcertEvent {
+  final String id;
+  final String? title;
+  final String? url;
+  final String? data;
+
+  ConcertEdit(this.id, this.title, this.data, this.url);
+}

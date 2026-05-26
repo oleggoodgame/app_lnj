@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:app_lnj/features/project/domain/entity/project_entity.dart';
@@ -13,6 +14,7 @@ class ProjectBloc extends Bloc<ProjectEvent, ProjectState> {
   ProjectBloc(this.repository) : super(ProjectInitial()) {
     on<ProjectLoad>(_onLoadProjects);
     on<ProjectAdd>(_onAddProject);
+    on<ProjectDelete>(_removeProject);
   }
   Future<void> _onLoadProjects(
     ProjectLoad event,
@@ -60,4 +62,6 @@ class ProjectBloc extends Bloc<ProjectEvent, ProjectState> {
       emit(ProjectError(e.toString()));
     }
   }
+
+  FutureOr<void> _removeProject(ProjectDelete event, Emitter<ProjectState> emit) {}
 }

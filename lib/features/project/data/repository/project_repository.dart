@@ -53,4 +53,14 @@ class ProjectRepository implements ProjectDomainRepository {
       throw Exception('Сталась помилка');
     }
   }
+
+  @override
+  Future<ProjectEntity> findProject(String id) async {
+    try {
+      return await datasources.findConcert(id);
+    } catch (e) {
+      print('Викликаємо репозиторій');
+      throw Exception('Нема такого концерту');
+    }
+  }
 }

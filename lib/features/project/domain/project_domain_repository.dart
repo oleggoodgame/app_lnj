@@ -14,4 +14,5 @@ abstract class ProjectDomainRepository {
   Future<List<ProjectEntity>> getProjects();
   // Future<void> deleteProhect(ConcertEntity concert);
   Future<String> getUrlImage(File file);
+  Future<ProjectEntity> findProject(String id);
 }

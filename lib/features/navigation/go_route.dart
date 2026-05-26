@@ -3,9 +3,12 @@ import 'package:app_lnj/core/injections/prject_injection.dart';
 import 'package:app_lnj/features/auth/presentation/login_screen.dart';
 import 'package:app_lnj/features/auth/presentation/provider/auth_provider.dart';
 import 'package:app_lnj/features/auth/presentation/signup_screen.dart';
+import 'package:app_lnj/features/concert/domain/entity/concert_entity.dart';
 import 'package:app_lnj/features/concert/presentation/bloc/concert_bloc.dart';
 import 'package:app_lnj/features/concert/presentation/screen/add_concert_screen.dart';
 import 'package:app_lnj/features/concert/presentation/screen/concert_screen.dart';
+import 'package:app_lnj/features/concert/presentation/screen/edit_concert_screen.dart';
+import 'package:app_lnj/features/favorite/presentation/screen/favorite_screen.dart';
 import 'package:app_lnj/features/navigation/presentation/menu_screen.dart';
 import 'package:app_lnj/features/profile/data/datasources/profile_datasources.dart';
 import 'package:app_lnj/features/profile/data/repository/profile_repository.dart';
@@ -27,7 +30,6 @@ import 'package:app_lnj/features/store/presentation/bloc/store_bloc.dart';
 import 'package:app_lnj/features/store/presentation/screen/store_add_screen.dart';
 import 'package:app_lnj/features/store/presentation/screen/store_description_screen.dart';
 import 'package:app_lnj/features/store/presentation/screen/store_screen.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -65,13 +67,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/profile',
         name: 'profile',
         builder: (context, state) {
-          final user = FirebaseAuth.instance.currentUser!;
 
           final data = ProfileDatasources();
           final repo = ProfileRepository(remote: data);
 
           return BlocProvider(
-            create: (context) => ProfileBloc(repo)..add(LoadProfile(user)),
+            create: (context) => ProfileBloc(repo)..add(LoadProfile()),
             child: const ProfileScreen(),
           );
         },
@@ -106,6 +107,20 @@ final routerProvider = Provider<GoRouter>((ref) {
               return BlocProvider(
                 create: (_) => sl<ConcertBloc>(),
                 child: Scaffold(appBar: AppBar(), body: AddConcertScreen()),
+              );
+            },
+          ),
+          GoRoute(
+            path: 'edit_concert',
+            name: 'edit_concert',
+            builder: (context, state) {
+              final concertEntity = state.extra as ConcertEntity;
+              return BlocProvider(
+                create: (_) => sl<ConcertBloc>(),
+                child: Scaffold(
+                  appBar: AppBar(),
+                  body: EditConcertScreen(concertEntity: concertEntity),
+                ),
               );
             },
           ),
@@ -244,6 +259,13 @@ final routerProvider = Provider<GoRouter>((ref) {
             },
           ),
         ],
+      ),
+      GoRoute(
+        path: '/favorite',
+        name: 'favorite',
+        builder: (context, state) {
+          return FavoriteScreen();
+        },
       ),
       GoRoute(
         path: '/login',

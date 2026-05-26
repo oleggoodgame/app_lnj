@@ -19,7 +19,7 @@ Future<void> init() async {
     () => ConcertBloc(sl())..add(ConcertLoad()),
   );
   sl.registerFactory<DomainRepositoryConcert>(
-    () => ConcertRepository(sl()),
+    () { return ConcertRepository(sl());},
   );
   sl.registerFactory<ConcertDatasources>(() => ConcertDatasources());
 

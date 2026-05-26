@@ -1,5 +1,5 @@
-
 class StoreEntity {
+  final String id;
   final String name;
   final int price;
   final bool available;
@@ -7,6 +7,7 @@ class StoreEntity {
   final String description;
   final String photoUrl;
   StoreEntity({
+    required this.id,
     required this.name,
     required this.price,
     required this.available,

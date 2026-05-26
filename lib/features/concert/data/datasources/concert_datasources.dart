@@ -80,8 +80,13 @@ class ConcertDatasources {
         .update(updatedData);
   }
 
-  Future<void> likeConcert(String id) async {
-    final database = FirebaseFirestore.instance.collection('likes');
-    
+  // Future<void> likeConcert(String id) async {
+  //   final database = FirebaseFirestore.instance.collection('likes');
+  // }
+
+  Future<ConcertEntity> findConcert(String id) async {
+    final doc = await FirebaseFirestore.instance.collection('concert').doc(id).get();
+    final map = doc.data()!;
+    return ConcertEntity.fromMap(map);
   }
 }

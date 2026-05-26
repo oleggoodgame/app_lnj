@@ -1,39 +1,82 @@
 import 'package:app_lnj/features/concert/domain/entity/concert_entity.dart';
+import 'package:app_lnj/features/concert/presentation/bloc/concert_bloc.dart';
+import 'package:app_lnj/features/favorite/domain/entity/enum_likr.dart';
+import 'package:app_lnj/features/favorite/domain/entity/favorite_entity.dart';
+import 'package:app_lnj/features/favorite/provider/favorite_provider.dart';
 import 'package:app_lnj/shared/widgets/circle_button_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class ConcertWidget extends StatefulWidget {
+class ConcertWidget extends ConsumerStatefulWidget {
   const ConcertWidget({super.key, required this.concert});
   final ConcertEntity concert;
 
   @override
-  State<ConcertWidget> createState() => _ConcertWidgetState();
+  ConsumerState<ConcertWidget> createState() => _ConcertWidgetState();
 }
 
-class _ConcertWidgetState extends State<ConcertWidget> {
+class _ConcertWidgetState extends ConsumerState<ConcertWidget> {
   bool fifi = false;
-  final List<Widget> widgets = [
-    CircleButtonWidget(
-      color: Colors.redAccent.shade200,
-      icon: Icons.favorite_border,
-      onPressed: () {},
-    ),
+  List<FavoriteEntity> favorites = [];
 
-    CircleButtonWidget(
-      color: Colors.red.shade900,
-      icon: Icons.delete,
-      onPressed: () {},
-    ),
-
-    CircleButtonWidget(
-      color: Colors.yellow,
-      icon: Icons.edit,
-      onPressed: () {},
-    ),
-  ];
   @override
   Widget build(BuildContext context) {
+    favorites = ref.watch(favoriteProviderProvider).value ?? [];
+    final List<Widget> widgets = [
+      CircleButtonWidget(
+        color: Colors.redAccent.shade200,
+        icon:
+            ref.watch(favoriteProviderProvider).value?.any((element) {
+                  return element.id == widget.concert.id;
+                }) ??
+                false
+            ? Icons.favorite
+            : Icons.favorite_border,
+        onPressed: () {
+          final FavoriteEntity favoriteEntity = FavoriteEntity(
+            likyType: EnumLuke.Concert,
+            id: widget.concert.id,
+          );
+          print(
+            ref.watch(favoriteProviderProvider).value!.map((e) {
+              print(e.id);
+              print(e.likyType);
+            }),
+          );
+          ref
+              .watch(favoriteProviderProvider.notifier)
+              .updateFavorites(favoriteEntity);
+          // print(
+          //   favorites.map((e) {
+          //     print('e');
+          //     print(e.toString());
+          //   }),
+          // );
+          // // if(fifi){
+
+          // }
+        },
+      ),
+
+      CircleButtonWidget(
+        color: Colors.red.shade900,
+        icon: Icons.delete,
+        onPressed: () {
+          context.read<ConcertBloc>().add(ConcertDelete(widget.concert));
+        },
+      ),
+
+      CircleButtonWidget(
+        color: Colors.yellow,
+        icon: Icons.edit,
+        onPressed: () {
+          context.push('/concerts/edit_concert', extra: widget.concert);
+        },
+      ),
+    ];
     return GestureDetector(
       onTap: () async {
         final uri = Uri(scheme: 'mailto', path: widget.concert.url);
@@ -114,19 +157,21 @@ class _ConcertWidgetState extends State<ConcertWidget> {
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 color: Colors.amber,
-                                fontSize: 16,
+                                fontSize: 24,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
+                            Spacer(),
                             Text(
                               widget.concert.data,
                               textAlign: TextAlign.center,
                               style: TextStyle(
-                                color: Colors.amber,
+                                color: Colors.blue,
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
+                            SizedBox(height: 50),
                           ],
                         ),
                       ),

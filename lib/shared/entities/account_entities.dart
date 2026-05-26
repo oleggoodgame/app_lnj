@@ -1,3 +1,5 @@
+import 'package:app_lnj/shared/entities/account_role_enum.dart';
+
 class Account {
   final String id;
   final String email;
@@ -5,7 +7,7 @@ class Account {
   final String surname;
   final String displayedName;
   final String address;
-
+  final AccountRoleEnum accountRole;
   Account({
     required this.id,
     required this.email,
@@ -13,6 +15,7 @@ class Account {
     required this.surname,
     required this.displayedName,
     required this.address,
+    required this.accountRole,
   });
 
 Account copyWith({
@@ -20,6 +23,7 @@ Account copyWith({
   String? surname,
   String? displayedName,
   String? address,
+  AccountRoleEnum? account_role_enum
 }) {
   return Account(
     id: id,
@@ -28,5 +32,6 @@ Account copyWith({
     surname: surname ?? this.surname,
     displayedName: displayedName ?? this.displayedName,
     address: address ?? this.address,
+    accountRole: account_role_enum ?? this.accountRole ,
   );
 }}
