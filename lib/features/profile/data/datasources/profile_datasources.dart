@@ -15,8 +15,8 @@ class ProfileDatasources {
     final surname = data["surname"] ?? "";
     final displayedName = data["displayedName"] ?? "";
     final address = data["address"] ?? "";
-    final accountRoleString = data["accountRole"] ?? "user";
-    final accountRole = accountRoleString == "user"
+    final accountRoleString = data["accountRole"] ?? "AccountRoleEnum.user";
+    final accountRole = accountRoleString == "AccountRoleEnum.user"
         ? AccountRoleEnum.user
         : AccountRoleEnum.admin;
     return AccountModel(

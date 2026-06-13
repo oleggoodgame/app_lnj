@@ -29,26 +29,22 @@ class FavoriteProvider extends _$FavoriteProvider {
   }
 
   Future<bool> updateFavorites(FavoriteEntity favorite) async {
-    state = const AsyncLoading();
+    final current = state.value ?? [];
 
-    bool fifi = false;
+    final exists = current.any((e) => e.id == favorite.id);
 
-    print('STATE MANAGMENT');
+    if (exists) {
+      await favoriteRepository.removeFavorite(favorite);
 
-    state = await AsyncValue.guard(() async {
-      print('BEFORE REPOSITORY');
+      state = AsyncData(current.where((e) => e.id != favorite.id).toList());
 
-      fifi = await favoriteRepository.addFavorite(favorite);
+      return false;
+    } else {
+      await favoriteRepository.addFavorite(favorite);
 
-      print('AFTER REPOSITORY');
+      state = AsyncData([...current, favorite]);
 
-      return await favoriteRepository.getFavorites();
-    });
-
-    print(state);
-
-    print('After $fifi');
-
-    return fifi;
+      return true;
+    }
   }
 }

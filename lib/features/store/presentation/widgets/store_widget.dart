@@ -36,7 +36,7 @@ class _StoreWidgetState extends ConsumerState<StoreWidget> {
             : Icons.favorite_border,
         onPressed: () {
           final FavoriteEntity favoriteEntity = FavoriteEntity(
-            likyType: EnumLuke.Concert,
+            likyType: EnumLuke.Store,
             id: widget.store.id,
           );
           print(

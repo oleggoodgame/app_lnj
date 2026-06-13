@@ -1,7 +1,6 @@
 import 'package:app_lnj/features/concert/domain/usecase/findConcert_usecase.dart';
 import 'package:app_lnj/features/concert/presentation/widgets/concert_widget.dart';
 import 'package:app_lnj/features/favorite/domain/entity/enum_likr.dart';
-import 'package:app_lnj/features/favorite/domain/entity/favorite_entity.dart';
 import 'package:app_lnj/features/favorite/provider/favorite_provider.dart';
 import 'package:app_lnj/features/project/domain/usecase/findProject_usecase.dart';
 import 'package:app_lnj/features/project/presentation/widgets/project_widget.dart';
@@ -18,13 +17,6 @@ class FavoriteScreen extends ConsumerStatefulWidget {
 }
 
 class _FavoriteScreenState extends ConsumerState<FavoriteScreen> {
-  List<FavoriteEntity> favorites = [];
-  @override
-  void initState() {
-    super.initState();
-    favorites = ref.read(favoriteProviderProvider).value ?? [];
-  }
-
   @override
   Widget build(BuildContext context) {
     final favoritesAsync = ref.watch(favoriteProviderProvider);
@@ -42,12 +34,16 @@ class _FavoriteScreenState extends ConsumerState<FavoriteScreen> {
 
                 return concertAsync.when(
                   data: (concert) {
-                    return ConcertWidget(concert: concert);
+                    return ConcertWidget(
+                      key: ValueKey(concert.id),
+                      concert: concert,
+                    );
                   },
 
                   loading: () => CircularProgressIndicator(),
 
-                  error: (e, s) => Text(e.toString()),
+                  error: (e, s) =>
+                      Text(e.toString(), style: TextStyle(color: Colors.white)),
                 );
 
               case EnumLuke.Projects:
@@ -55,12 +51,16 @@ class _FavoriteScreenState extends ConsumerState<FavoriteScreen> {
 
                 return projectAsync.when(
                   data: (project) {
-                    return ProjectWidget(project: project);
+                    return ProjectWidget(
+                      key: ValueKey(project.id),
+                      project: project,
+                    );
                   },
 
                   loading: () => CircularProgressIndicator(),
 
-                  error: (e, s) => Text(e.toString()),
+                  error: (e, s) =>
+                      Text(e.toString(), style: TextStyle(color: Colors.white)),
                 );
 
               case EnumLuke.Store:
@@ -68,19 +68,21 @@ class _FavoriteScreenState extends ConsumerState<FavoriteScreen> {
 
                 return storeAsync.when(
                   data: (store) {
-                    return StoreWidget(store: store);
+                    return StoreWidget(key: ValueKey(store.id), store: store);
                   },
 
                   loading: () => CircularProgressIndicator(),
 
-                  error: (e, s) => Text(e.toString()),
+                  error: (e, s) =>
+                      Text(e.toString(), style: TextStyle(color: Colors.white)),
                 );
             }
           },
         );
       },
 
-      error: (e, s) => Text(e.toString()),
+      error: (e, s) =>
+          Text(e.toString(), style: TextStyle(color: Colors.white)),
 
       loading: () => const Center(child: CircularProgressIndicator()),
     );

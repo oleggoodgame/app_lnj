@@ -19,6 +19,7 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     on<SettingsDeleteAccountEvent>(_deleteAccount);
     on<SettingsUsePromocodEvent>(_usePromo);
     on<OpenLinkEvent>(_openLink);
+    on<SettingsSignOutEvent>(_onsignOut);
   }
 
   Future<void> _deleteAccount(
@@ -50,6 +51,11 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
 
   Future<void> _openLink(
     OpenLinkEvent event,
+    Emitter<SettingsState> emit,
+  ) async {}
+
+  Future<void> _onsignOut(
+    SettingsSignOutEvent event,
     Emitter<SettingsState> emit,
   ) async {}
 }

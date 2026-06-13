@@ -33,7 +33,7 @@ final class FavoriteProviderProvider
   FavoriteProvider create() => FavoriteProvider();
 }
 
-String _$favoriteProviderHash() => r'0b80bf258dbd654b9101c8ee6bcc9bfb6e29e806';
+String _$favoriteProviderHash() => r'50f63976898c357df7876a34220e4a0208983c96';
 
 abstract class _$FavoriteProvider extends $AsyncNotifier<List<FavoriteEntity>> {
   FutureOr<List<FavoriteEntity>> build();

@@ -3,15 +3,16 @@ import 'package:app_lnj/features/project/presentation/bloc/project_bloc.dart';
 import 'package:app_lnj/features/project/presentation/widgets/project_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class ProjectsScreen extends StatefulWidget {
+class ProjectsScreen extends ConsumerStatefulWidget {
   const ProjectsScreen({super.key});
 
   @override
-  State<ProjectsScreen> createState() => _ProjectsScreenState();
+  ConsumerState<ProjectsScreen> createState() => _ProjectsScreenState();
 }
 
-class _ProjectsScreenState extends State<ProjectsScreen> {
+class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
   List<ProjectEntity> Projects = [];
   @override
   void initState() {
@@ -21,6 +22,7 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
 
   @override
   Widget build(BuildContext context) {
+
     return BlocConsumer<ProjectBloc, ProjectState>(
       listener: (context, state) {
         if (state is ProjectError) {
@@ -46,8 +48,8 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
             itemCount: projects.length,
             itemBuilder: (_, i) {
               return Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: ProjectWidget(project: projects[i]),
+                padding: const EdgeInsets.all(8.0),
+                child: ProjectWidget(project: projects[i]),
               );
             },
           );

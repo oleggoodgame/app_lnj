@@ -67,7 +67,6 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/profile',
         name: 'profile',
         builder: (context, state) {
-
           final data = ProfileDatasources();
           final repo = ProfileRepository(remote: data);
 
@@ -264,7 +263,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/favorite',
         name: 'favorite',
         builder: (context, state) {
-          return FavoriteScreen();
+          return Scaffold(appBar: AppBar(), body: const FavoriteScreen());
         },
       ),
       GoRoute(

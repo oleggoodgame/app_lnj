@@ -34,15 +34,9 @@ import 'package:get_it/get_it.dart';
 final getIt = GetIt.instance;
 
 Future<void> projectsSetUp() async {
-  getIt.registerFactory<FindconcertUsecase>(
-    () => FindconcertUsecase(getIt()),
-  );
-  getIt.registerFactory<FindprojectUsecase>(
-    () => FindprojectUsecase(getIt()),
-  );
-  getIt.registerFactory<FindStoreUsecase>(
-    () => FindStoreUsecase(getIt()),
-  );
+  getIt.registerFactory<FindconcertUsecase>(() => FindconcertUsecase(getIt()));
+  getIt.registerFactory<FindprojectUsecase>(() => FindprojectUsecase(getIt()));
+  getIt.registerFactory<FindStoreUsecase>(() => FindStoreUsecase(getIt()));
   getIt.registerFactory<IFavoriteRepository>(
     () => FavoriteRepository(datasource: getIt()),
   ); // чи це добре реалізовано?
@@ -112,10 +106,12 @@ Future<void> projectsSetUp() async {
   );
   // getIt.registerSingleton(ProjectBloc);
   getIt.registerFactory(() => FirebaseDatasorce());
-  getIt.registerFactory(() => StoreBloc(getIt()));
+  // getIt.registerFactory(() => StoreBloc(getIt()));
 
   getIt.registerFactory<StoreBloc>(() => StoreBloc(getIt()));
   getIt.registerFactory<StoreDomainRepository>(
     () => StoreRepository(datasorce: getIt()),
   );
+
+  getIt.registerFactory(() => ProfileRepository(remote: getIt()));
 }

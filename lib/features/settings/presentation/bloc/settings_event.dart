@@ -6,6 +6,10 @@ class SettingsDeleteAccountEvent extends SettingsEvent {
   SettingsDeleteAccountEvent();
 }
 
+class SettingsSignOutEvent extends SettingsEvent {
+  SettingsSignOutEvent();
+}
+
 class SettingsUsePromocodEvent extends SettingsEvent {
   final String promo;
   SettingsUsePromocodEvent(this.promo);

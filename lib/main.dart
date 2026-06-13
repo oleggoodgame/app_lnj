@@ -16,26 +16,38 @@ void main() async {
   await projectsSetUp();
   runApp(ProviderScope(child: MyApp()));
 }
-
-class MyApp extends ConsumerWidget {
+class MyApp extends ConsumerStatefulWidget {
   const MyApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends ConsumerState<MyApp> {
+  
+  @override
+  Widget build(BuildContext context) {
     final router = ref.watch(routerProvider);
-    final authBloc = sl<AuthBloc>();
-    // final authBloc = ref.watch(authBlocProvider);
+
     return MultiBlocProvider(
-      providers: [BlocProvider(create: (_) => sl<AuthBloc>())],
+      providers: [
+        BlocProvider(
+          create: (_) => sl<AuthBloc>(),
+        ),
+      ],
       child: MaterialApp.router(
         title: 'Flutter Demo',
         routerConfig: router,
         theme: ThemeData(
           scaffoldBackgroundColor: Colors.black,
           appBarTheme: AppBarTheme(
-            titleTextStyle: TextStyle(color: Colors.white),
+            titleTextStyle: TextStyle(
+              color: Colors.white,
+            ),
             backgroundColor: Colors.grey.shade900,
-            iconTheme: IconThemeData(color: Colors.white),
+            iconTheme: const IconThemeData(
+              color: Colors.white,
+            ),
           ),
         ),
       ),

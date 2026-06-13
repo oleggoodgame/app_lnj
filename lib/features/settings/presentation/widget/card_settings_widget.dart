@@ -14,12 +14,11 @@ class SettingsCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return InkWell(
       borderRadius: BorderRadius.circular(16),
       onTap: onTap,
       child: Card(
+        color: Colors.grey.shade800,
         elevation: 0,
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -30,10 +29,10 @@ class SettingsCardWidget extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.primary.withOpacity(0.1),
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(icon, color: theme.colorScheme.primary),
+                child: Icon(icon, color: Colors.black),
               ),
 
               const SizedBox(width: 16),
@@ -42,13 +41,16 @@ class SettingsCardWidget extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: theme.textTheme.titleMedium),
+                    Text(
+                      title,
+                      style: TextStyle(fontSize: 18, color: Colors.white),
+                    ),
                     const SizedBox(height: 4),
                   ],
                 ),
               ),
 
-              const Icon(Icons.chevron_right, color: Colors.grey),
+              const Icon(Icons.chevron_right, color: Colors.white),
             ],
           ),
         ),

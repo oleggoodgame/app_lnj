@@ -115,10 +115,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ],
                   ),
                   SettingsCardWidget(
-                    title: 'Achivment',
-                    icon: Icons.star_border_rounded,
+                    title: 'Favorites',
+                    icon: Icons.favorite_border,
                     onTap: () {
-                      context.push('/achivement');
+                      context.push('/favorite');
                     },
                   ),
                   SettingsCardWidget(
@@ -138,7 +138,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ); //
                     },
                   ),
-
+                  SettingsCardWidget(
+                    title: 'Sign out',
+                    icon: Icons.output_outlined,
+                    onTap: () {
+                      context.read<SettingsBloc>().add(
+                        SettingsSignOutEvent(),
+                      );
+                    },
+                  ),
                   SettingsCardWidget(
                     title: 'Delete Account',
                     icon: Icons.delete,

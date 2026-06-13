@@ -10,8 +10,15 @@ class UpdateProfile extends ProfileEvent {
   final User user;
   final Account account;
 
-  UpdateProfile({
-    required this.user,
-    required this.account,
-  });
+  UpdateProfile({required this.user, required this.account});
+}
+
+class AddAdmin extends ProfileEvent {
+  final String email;
+  AddAdmin({required this.email});
+}
+
+class ChangeUser extends ProfileEvent {
+  final String email;
+  ChangeUser({required this.email});
 }
